@@ -1,0 +1,26 @@
+manifest:
+  version: "1.2"
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.5.0
+      import:
+        # Narrow allowlist: only pull modules needed for ARMv8-M, TrustZone (TF-M),
+        # Crypto (MbedTLS + TF-PSA-Crypto), and Bootloader (MCUboot) experiments.
+        name-allowlist:
+          - cmsis
+          - cmsis_6
+          - trusted-firmware-m
+          - tf-m-tests
+          - tf-psa-crypto
+          - tf-psa-crypto-drivers
+          - mbedtls
+          - mbedtls-3.6
+          - mcuboot
+          - zcbor
+          - picolibc
