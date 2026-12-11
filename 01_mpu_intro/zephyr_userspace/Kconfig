@@ -1,0 +1,13 @@
+source "Kconfig.zephyr"
+
+choice LAB_MODE
+	prompt "Lab 01 Execution Mode"
+	default LAB_MODE_MPU
+
+config LAB_MODE_FLAT
+	bool "1A: Flat RTOS (no userspace / no MPU sandbox)"
+
+config LAB_MODE_MPU
+	bool "1B: ARMv8-M MPU Userspace Sandbox (K_USER traps illegal write)"
+
+endchoice

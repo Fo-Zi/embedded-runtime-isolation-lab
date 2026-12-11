@@ -1,0 +1,62 @@
+>>> Building Lab 01 Case 1b (mpu.conf)...
+
+========================================================================
+ SNAPSHOT 1 — Lab 01 Case 1b: ARMv8-M MPU Sandbox & MemManage Fault
+ ELF: /tmp/build_gdb_lab01_1b/zephyr/zephyr.elf
+========================================================================
+z_arm_reset () at /workspace/zephyrproject/zephyr/arch/arm/core/cortex_m/reset.S:147
+147	    ldr r0, =z_main_stack + CONFIG_MAIN_STACK_SIZE
+Hardware assisted breakpoint 1 at 0x10000af0: file /workspace/labs/01_mpu_vs_kernel_bug/src/main.c, line 80.
+Hardware assisted breakpoint 2 at 0x10001c14: file /workspace/zephyrproject/zephyr/arch/arm/core/cortex_m/fault.c, line 1026.
+
+Breakpoint 1, parser_entry (p1=0x3800079c <g_auth>, p2=0x0, p3=0x0) at /workspace/labs/01_mpu_vs_kernel_bug/src/main.c:80
+80	{
+
+--- [Lab 01 / 1b] Stopped at parser_entry (K_USER thread before fault) ---
+CONTROL     = 0x00000003  (bit 0 nPRIV=1: 0=Priv, 1=Unpriv | bit 1 SPSEL=1)
+
+--- Disassembly at parser_entry ---
+=> 0x10000af0 <parser_entry>:	push	{r4, r5, r6, lr}
+   0x10000af2 <parser_entry+2>:	sub	sp, #272	@ 0x110
+   0x10000af4 <parser_entry+4>:	mov	r5, r0
+   0x10000af6 <parser_entry+6>:	ldr	r3, [pc, #104]	@ (0x10000b60 <parser_entry+112>)
+   0x10000af8 <parser_entry+8>:	str	r3, [sp, #268]	@ 0x10c
+   0x10000afa <parser_entry+10>:	add	r4, sp, #12
+   0x10000afc <parser_entry+12>:	mov.w	r2, #256	@ 0x100
+   0x10000b00 <parser_entry+16>:	movs	r1, #0
+   0x10000b02 <parser_entry+18>:	mov	r0, r4
+   0x10000b04 <parser_entry+20>:	bl	0x10005568 <memset>
+   0x10000b08 <parser_entry+24>:	movs	r3, #1
+   0x10000b0a <parser_entry+26>:	strb.w	r3, [sp, #12]
+   0x10000b0e <parser_entry+30>:	add	r2, sp, #268	@ 0x10c
+   0x10000b10 <parser_entry+32>:	movs	r1, #4
+   0x10000b12 <parser_entry+34>:	movs	r0, #0
+   0x10000b14 <parser_entry+36>:	bl	0x10000d0c <parse_packet>
+
+Breakpoint 2, z_arm_fault (msp=939530976, psp=939532928, exc_return=4294967293, callee_regs=0x0) at /workspace/zephyrproject/zephyr/arch/arm/core/cortex_m/fault.c:1026
+1026	{
+
+--- [Lab 01 / 1b] Trapped at z_arm_fault (MemManage Fault, Privileged Handler mode) ---
+SCB->CFSR   = 0x00000082  (IACCVIOL=0, DACCVIOL=1, MMARVALID=1)
+SCB->MMFAR  = 0x3800079c
+&g_auth.unlocked = 0x3800079c
+CONTROL     = 0x00000001  (bit 0 nPRIV=1: 0=Priv, 1=Unpriv | bit 1 SPSEL=0)
+MPU->CTRL   = 0x00000005  (ENABLE=1, HFNMIENA=0, PRIVDEFENA=1)
+  MPU[0]: RBAR=0x10000006 (base=0x10000000 AP=3 XN=0) | RLAR=0x103fffe1 (limit=0x103fffff EN=1)
+  MPU[1]: RBAR=0x38000001 (base=0x38000000 AP=0 XN=1) | RLAR=0x00000000 (limit=0x0000001f EN=0)
+  MPU[2]: RBAR=0x38000003 (base=0x38000000 AP=1 XN=1) | RLAR=0x38000023 (limit=0x3800003f EN=1)
+  MPU[3]: RBAR=0x38000043 (base=0x38000040 AP=1 XN=1) | RLAR=0x38000043 (limit=0x3800005f EN=1)
+  MPU[4]: RBAR=0x38001be3 (base=0x38001be0 AP=1 XN=1) | RLAR=0x380023c3 (limit=0x380023df EN=1)
+  MPU[5]: RBAR=0x00000000 (base=0x00000000 AP=0 XN=0) | RLAR=0x00000000 (limit=0x0000001f EN=0)
+  MPU[6]: RBAR=0x00000000 (base=0x00000000 AP=0 XN=0) | RLAR=0x00000000 (limit=0x0000001f EN=0)
+  MPU[7]: RBAR=0x00000000 (base=0x00000000 AP=0 XN=0) | RLAR=0x00000000 (limit=0x0000001f EN=0)
+r0             0x38001ae0          939530976
+r1             0x38002280          939532928
+r2             0xfffffffd          -3
+r3             0x0                 0
+r4             0x38000040          939524160
+sp             0x38001ad8          0x38001ad8 <z_interrupt_stacks+4088>
+lr             0x10001cc9          268442825
+pc             0x10001c14          0x10001c14 <z_arm_fault>
+xpsr           0x81000004          -2130706428
+control        0x1                 1

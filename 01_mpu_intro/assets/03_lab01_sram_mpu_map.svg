@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 326" width="740" height="326" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arr-red3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect width="740" height="326" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- Column headers -->
+  <text x="122" y="28" text-anchor="end" font-size="11" font-weight="600" fill="#64748B">ADDRESS</text>
+  <text x="142" y="28" font-size="11" font-weight="600" fill="#64748B">SRAM WITH MPU (K_USER, nPRIV=1, PRIVDEFENA=1)</text>
+
+  <!-- MPU[2]: z_libc_partition -->
+  <rect x="142" y="38" width="350" height="46" rx="6" fill="#F0FDF4" stroke="#22C55E" stroke-width="1.5"/>
+  <text x="130" y="57" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" fill="#475569">0x38000000</text>
+  <text x="130" y="75" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" fill="#94A3B8">0x3800003f</text>
+  <text x="158" y="58" font-size="12" font-weight="700" fill="#166534">MPU[2]  z_libc_partition (64 B)</text>
+  <text x="158" y="74" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5" fill="#15803D">AP=1 (RW/RW) | XN=1 | EN=1</text>
+
+  <!-- MPU[3]: parser_part -->
+  <rect x="142" y="92" width="350" height="50" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="130" y="112" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="700" fill="#166534">0x38000040</text>
+  <text x="130" y="131" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" fill="#15803D">0x3800005f</text>
+  <text x="158" y="113" font-size="12" font-weight="700" fill="#14532D">MPU[3]  parser_part: rx_buf[32] (32 B)</text>
+  <text x="158" y="131" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5" fill="#15803D">AP=1 (RW/RW) | XN=1 | EN=1</text>
+
+  <!-- Unmapped Kernel SRAM -->
+  <rect x="142" y="150" width="350" height="96" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="130" y="170" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5" fill="#64748B">0x38000060</text>
+  <text x="130" y="215" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="700" fill="#DC2626">0x3800079c</text>
+  <text x="158" y="171" font-size="12" font-weight="700" fill="#991B1B">Kernel SRAM (datas, kobject_data, bss)</text>
+  <text x="158" y="187" font-size="11" fill="#7F1D1D">No MPU region (PRIVDEFENA: privileged only)</text>
+  <rect x="158" y="196" width="318" height="38" rx="5" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="170" y="213" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="700" fill="#991B1B">g_auth.unlocked @ 0x3800079c</text>
+  <text x="170" y="228" font-size="10.5" fill="#DC2626">Write blocked (remains false)</text>
+
+  <!-- MPU[4]: parser_stack -->
+  <rect x="142" y="254" width="350" height="50" rx="6" fill="#F0FDF4" stroke="#22C55E" stroke-width="1.5"/>
+  <text x="130" y="274" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" fill="#475569">0x38001be0</text>
+  <text x="130" y="293" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" fill="#94A3B8">0x380023df</text>
+  <text x="158" y="275" font-size="12" font-weight="700" fill="#166534">MPU[4]  parser_stack (2048 B)</text>
+  <text x="158" y="292" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5" fill="#15803D">AP=1 (RW/RW) | XN=1 | EN=1</text>
+
+  <!-- Blocked write arrow on the right -->
+  <path d="M 492 117 C 556 117, 556 215, 502 215" fill="none" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-red3)"/>
+
+  <!-- Red X at the boundary -->
+  <circle cx="492" cy="215" r="10" fill="#DC2626"/>
+  <line x1="488" y1="211" x2="496" y2="219" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="496" y1="211" x2="488" y2="219" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Callout text next to arrow -->
+  <text x="554" y="148" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="700" fill="#DC2626">strb.w @ 0x10000d2a</text>
+  <text x="554" y="166" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" fill="#475569">offset = +0x075c</text>
+  <text x="554" y="186" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="700" fill="#991B1B">DACCVIOL (CFSR=0x82)</text>
+  <text x="554" y="203" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" fill="#7F1D1D">MMFAR = 0x3800079c</text>
+</svg>
